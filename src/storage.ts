@@ -42,3 +42,13 @@ export function countBy<T, K extends string>(items: T[], getKey: (item: T) => K)
     {} as Record<K, number>,
   );
 }
+
+/** Fungsi generik: mengelompokkan item ke dalam array berdasarkan sebuah key. */
+export function groupBy<T, K extends string>(items: T[], getKey: (item: T) => K): Partial<Record<K, T[]>> {
+  const groups: Partial<Record<K, T[]>> = {};
+  for (const item of items) {
+    const key = getKey(item);
+    (groups[key] ??= []).push(item);
+  }
+  return groups;
+}
