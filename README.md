@@ -1,97 +1,111 @@
 # TugasKu — Aplikasi Daftar Tugas Kuliah
 
-Aplikasi web sederhana untuk mengelola daftar tugas kuliah, dibuat dengan **TypeScript** dan **Vite**.
-Tugas Pertemuan 6 — mata kuliah *Pengembangan Aplikasi Web*.
+Aplikasi web sederhana untuk mencatat dan mengelola tugas kuliah beserta deadline-nya, dibuat dengan **TypeScript** dan **Vite**.
+Tugas Pertemuan 6 mata kuliah *Pengembangan Aplikasi Web*.
+
+**Mahasiswa:** M. Caesar Rayvha Ul Haque<br>
+**NIM:** 1247050130 — S1 Teknik Informatika, Semester 5<br>
+**Profil:** [Website portfolio][portfolio]
+
+## Demo produksi dan repository
+
+- [Live Demo — TugasKu][demo]
+- [Repository GitHub — tugas-kuliah-app][repo]
+
+## Bukti screenshot
+
+![Tampilan TugasKu di desktop](screenshots/tampilan-desktop.png)
+
+<p align="center">
+  <img src="screenshots/tampilan-mode-gelap.png" alt="Tampilan mode gelap" width="64%">
+  &nbsp;
+  <img src="screenshots/tampilan-hp.png" alt="Tampilan di HP" width="30%">
+</p>
 
 ## Fitur
 
-- Menampilkan daftar tugas kuliah per tanggal deadline (Terlambat, Hari ini, Besok, dan seterusnya)
-- Kelompokkan daftar berdasarkan tanggal, prioritas, atau mata kuliah
-- Menambahkan tugas baru lewat kolom cepat "Tambah tugas baru" (judul, mata kuliah, deadline, prioritas, catatan)
-- Mengedit tugas lewat dialog, menghapus tugas dengan tombol **Urungkan**
-- Status tugas **Belum Selesai / Selesai** (klik lingkaran di kiri tugas; warnanya menandakan prioritas)
-- Menu samping: Semua tugas, Belum selesai, Selesai, dan filter per mata kuliah
-- Pencarian tugas dan progress jumlah tugas selesai
-- Mode terang/gelap, tampilan responsif (desktop & HP), data tersimpan di `localStorage` browser
+- Menampilkan daftar tugas per tanggal deadline: **Terlambat**, **Hari ini**, **Besok**, lalu tanggal berikutnya.
+- Menambahkan tugas lewat kolom "Tambah tugas baru" (judul, mata kuliah, deadline, prioritas, dan catatan).
+- Mengedit tugas lewat dialog, dan menghapus tugas dengan tombol **Urungkan**.
+- Mengubah status tugas antara `Belum Selesai` dan `Selesai` dengan mengklik lingkaran di kiri tugas.
+- Memfilter tugas (Semua, Belum selesai, Selesai, per mata kuliah) dan mencari tugas berdasarkan kata kunci.
+- Mengelompokkan daftar berdasarkan tanggal, prioritas, atau mata kuliah.
+- Menampilkan progress jumlah tugas yang sudah selesai.
+- Mode terang dan gelap, tampilan responsif (desktop dan HP).
+- Data tersimpan di `localStorage` browser, jadi tidak perlu server atau database.
 
-## Menjalankan di komputer sendiri
+## Konsep yang diterapkan
 
-```bash
-git clone <url-repo-ini>
-cd tugas-kuliah-app
-npm install
-cp .env.example .env   # lalu sesuaikan nilainya
-npm run dev            # server development di http://localhost:5173
-npm run build          # type-check (tsc) + bundle produksi ke folder dist/
-npm run preview        # mencoba hasil build
+**Git dan GitHub**
+
+- Riwayat kode dicatat lewat commit dengan format Conventional Commits (`feat:`, `docs:`, `chore:`).
+- Fitur dikerjakan di branch terpisah (`feature/filter-pencarian`, `feature/bersihkan-selesai`, `feature/redesign-ui`, `feature/desain-ulang`), lalu di-merge ke `main`.
+- Merge conflict pada tagline header diselesaikan manual di commit `33e28c6`.
+- Tiga fitur digabung melalui Pull Request (#1, #2, #3).
+- `.gitignore` mencegah `node_modules/`, `dist/`, dan `.env` ikut ter-upload.
+
+**npm dan Vite**
+
+- `package.json` berisi npm scripts (`dev`, `build`, `preview`, `typecheck`) dan devDependencies `vite` serta `typescript`.
+- Semantic versioning `MAJOR.MINOR.PATCH`: `^8.4.2` boleh naik ke `8.x.x` tetapi tidak ke `9.0.0`, sedangkan `~8.4.2` hanya `8.4.x`.
+- `npm run build` menjalankan `tsc` (compiler/type checker), lalu Vite mentranspile TypeScript ke JavaScript dan membundelnya ke folder `dist/`.
+
+**TypeScript**
+
+- **Primitive types:** `string`, `number`, dan `boolean` pada interface `Task` dan di `main.ts`.
+- **Array:** `Task[]`, `string[]`, `Array<[SortBy, string]>`.
+- **Interface:** `Task`, `TaskStats`, `DeadlineInfo`, `TaskSection`, `AppConfig`.
+- **Type alias dan union type:** `type TaskStatus = 'belum' | 'selesai'`, `type Priority = 'rendah' | 'sedang' | 'tinggi'`.
+- **Generics:** `class LocalStore<T>`, `findById<T extends { id: string }>()`, `countBy<T, K>()`, `groupBy<T, K>()`.
+
+**Environment variables**
+
+- Konfigurasi dibaca dari `.env` lewat `import.meta.env` (lihat `src/config.ts`).
+- Hanya variabel berawalan `VITE_` yang dikirim ke browser, jadi awalan itu hanya dipakai untuk nilai non-rahasia (`VITE_APP_NAME`, `VITE_APP_VERSION`).
+- `.env` tidak di-commit; yang di-commit hanya `.env.example` sebagai contoh.
+
+## Struktur folder
+
 ```
-
-## Struktur proyek
-
-```
-├── index.html            # halaman utama (entry point Vite)
+tugas-kuliah-app/
+├── screenshots/            # gambar untuk README
 ├── src/
-│   ├── main.ts           # logika tampilan & event (DOM)
-│   ├── taskService.ts    # logika CRUD tugas
-│   ├── storage.ts        # penyimpanan generik LocalStore<T>, groupBy, countBy
-│   ├── sections.ts       # menyusun tugas menjadi bagian (per tanggal/prioritas/mata kuliah)
-│   ├── format.ts         # format tanggal, warna mata kuliah, escape HTML
-│   ├── toast.ts          # notifikasi singkat + tombol urungkan
-│   ├── types.ts          # interface, type alias, union type
-│   ├── config.ts         # membaca environment variables
-│   ├── vite-env.d.ts     # tipe untuk import.meta.env
+│   ├── main.ts             # logika tampilan & event (DOM)
+│   ├── taskService.ts      # logika CRUD tugas
+│   ├── sections.ts         # menyusun tugas per tanggal/prioritas/mata kuliah
+│   ├── storage.ts          # penyimpanan generik LocalStore<T>, groupBy, countBy
+│   ├── types.ts            # interface, type alias, union type
+│   ├── config.ts           # membaca environment variables
+│   ├── format.ts           # format tanggal, warna mata kuliah, escape HTML
+│   ├── toast.ts            # notifikasi singkat + tombol urungkan
+│   ├── vite-env.d.ts       # tipe untuk import.meta.env
 │   └── style.css
-├── .env.example          # contoh konfigurasi (di-commit)
-├── .env                  # konfigurasi lokal (TIDAK di-commit)
+├── index.html              # halaman utama (entry point Vite)
+├── .env.example            # contoh konfigurasi
 ├── .gitignore
 ├── package.json
 └── tsconfig.json
 ```
 
-## Penjelasan singkat
+## Menjalankan secara lokal
 
-### Git & GitHub
-Git mencatat riwayat perubahan kode lewat **commit**. Fitur baru dikerjakan di **branch** terpisah
-(misalnya `feature/filter-pencarian` dan `feature/...`), lalu digabung ke `main` dengan **merge**.
-Saat dua branch mengubah baris yang sama, terjadi **merge conflict** yang diselesaikan manual
-(memilih/menggabungkan isi), lalu di-commit. Repo disimpan di GitHub dengan `git push`,
-perubahan dari GitHub diambil dengan `git pull`, dan perubahan diusulkan lewat **Pull Request**.
-File `.gitignore` mencegah `node_modules/`, `dist/`, dan `.env` ikut ter-upload.
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-### npm
-npm mengelola package proyek lewat `package.json`:
-- **dependencies**: package yang dibutuhkan saat aplikasi berjalan (proyek ini tidak memerlukannya).
-- **devDependencies**: package yang hanya dipakai saat development/build — di sini `vite` dan `typescript`.
-- **npm scripts**: perintah singkat seperti `npm run dev` dan `npm run build`.
-- **Semantic versioning** `MAJOR.MINOR.PATCH`: `^8.4.2` berarti boleh update minor/patch (8.x.x) tetapi tidak ke 9.0.0;
-  `~8.4.2` hanya patch (8.4.x). `package-lock.json` mengunci versi pasti agar instalasi sama di semua komputer.
+Verifikasi tipe dan build produksi:
 
-### TypeScript
-TypeScript menambahkan tipe statis pada JavaScript sehingga kesalahan terdeteksi sebelum aplikasi dijalankan. Contoh di kode:
-- **Primitive types**: `string`, `number`, `boolean` pada interface `Task` dan variabel di `main.ts`.
-- **Array**: `Task[]`, `string[]`, `Array<[Priority, string]>`.
-- **Interface**: `Task`, `TaskStats`, `AppConfig`.
-- **Type alias & union type**: `type TaskStatus = 'belum' | 'selesai'`, `type Priority = 'rendah' | 'sedang' | 'tinggi'`.
-- **Generics**: `class LocalStore<T>` (dipakai untuk `Task[]`, `SortBy`, dan `Theme`), `findById<T extends { id: string }>()`, `countBy<T, K>()`, `groupBy<T, K>()`.
+```bash
+npm run typecheck
+npm run build
+```
 
-### Vite
-Vite adalah build tool: saat development menyajikan file secara cepat dengan hot reload,
-dan saat `npm run build` membundel serta meminifikasi kode ke folder `dist/` yang siap di-deploy.
-
-### Compiler, transpiler, dan bundler
-- **Compiler / type checker** — `tsc` memeriksa tipe seluruh kode TypeScript (`tsc && vite build`); build gagal jika ada error tipe.
-- **Transpiler** — Vite (lewat esbuild/oxc) mengubah TypeScript menjadi JavaScript biasa yang dimengerti browser, dengan membuang anotasi tipe.
-- **Bundler** — Vite (Rollup/Rolldown) menggabungkan banyak modul (`main.ts`, `taskService.ts`, CSS, dll) menjadi sedikit file yang optimal untuk produksi.
-
-### Environment variables
-Konfigurasi disimpan di `.env` dan dibaca lewat `import.meta.env` (lihat `src/config.ts`).
-Hanya variabel berawalan `VITE_` yang dikirim ke browser, jadi yang dipakai hanya konfigurasi non-rahasia
-(`VITE_APP_NAME`, `VITE_APP_VERSION`). File `.env` di-ignore Git; yang di-commit hanya `.env.example`
-sebagai contoh. Password/API key tidak pernah diberi awalan `VITE_` dan tidak ditampilkan di website.
-
-## Deploy ke Vercel
-
-1. Import repo ini di [vercel.com/new](https://vercel.com/new) — Vercel otomatis mendeteksi Vite
-   (build command `npm run build`, output `dist`).
-2. (Opsional) Tambahkan environment variables `VITE_APP_NAME` dan `VITE_APP_VERSION` di
-   *Project Settings → Environment Variables*. Jika tidak diisi, aplikasi memakai nilai default.
+<!--
+  Daftar link. Untuk mengganti link portfolio, cukup ubah baris [portfolio] di bawah ini.
+  Tulisan "Profil" di atas otomatis ikut memakai link yang baru.
+-->
+[portfolio]: https://portfolio-reyrayvha.vercel.app/
+[demo]: https://tugas-kuliah-app-one.vercel.app/
+[repo]: https://github.com/reyrayvha/tugas-kuliah-app
