@@ -9,20 +9,17 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/** "Selasa, 15 Desember" */
+export function formatLongDate(value: string): string {
+  return parseDateInput(value).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
 /** "Sel, 15 Des" */
 export function formatShortDate(value: string): string {
   return parseDateInput(value).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-export function greeting(date: Date = new Date()): string {
-  const hour = date.getHours();
-  if (hour < 11) return 'Selamat pagi';
-  if (hour < 15) return 'Selamat siang';
-  if (hour < 18) return 'Selamat sore';
-  return 'Selamat malam';
-}
-
-// Warna garis per mata kuliah: nama yang sama selalu mendapat warna yang sama.
+// Warna titik penanda per mata kuliah: nama yang sama selalu mendapat warna yang sama.
 const COURSE_COLORS: readonly string[] = ['blue', 'teal', 'violet', 'green', 'magenta', 'amber'];
 
 export function courseColor(course: string): string {

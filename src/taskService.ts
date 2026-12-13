@@ -1,6 +1,6 @@
 import { LocalStore, countBy, findById } from './storage';
 import { PRIORITY_RANK } from './types';
-import type { DeadlineInfo, FilterStatus, SortBy, Task, TaskGroup, TaskInput, TaskStats, TaskStatus } from './types';
+import type { DeadlineInfo, FilterStatus, SortBy, Task, TaskInput, TaskStats, TaskStatus } from './types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -40,13 +40,6 @@ export function getDeadlineInfo(task: Task): DeadlineInfo {
   if (days === 1) return { text: 'Besok', tone: 'dekat', isOverdue: false };
   if (days <= 3) return { text: `${days} hari lagi`, tone: 'dekat', isOverdue: false };
   return { text: `${days} hari lagi`, tone: 'aman', isOverdue: false };
-}
-
-export function getTaskGroup(task: Task): TaskGroup {
-  if (task.status === 'selesai') return 'selesai';
-  const days = daysFromToday(task.deadline);
-  if (days < 0) return 'terlambat';
-  return days <= 6 ? 'pekanIni' : 'nanti';
 }
 
 function seedTasks(): Task[] {
@@ -110,11 +103,11 @@ export class TaskService {
     return [...this.tasks].sort(COMPARATORS[sortBy]);
   }
 
-  /** Filter berdasarkan status dan kata kunci (judul, mata kuliah, catatan), lalu urutkan. */
-  filter(status: FilterStatus, query: string, sortBy: SortBy = 'deadline'): Task[] {
+  /** Filter berdasarkan status, mata kuliah, dan kata kunci (judul, mata kuliah, catatan), lalu urutkan. */
+  filter(status: FilterStatus, query: string, sortBy: SortBy = 'deadline', course: string | null = null): Task[] {
     const keyword = query.trim().toLowerCase();
     return this.getAll(sortBy).filter((task) => {
-      const matchStatus = status === 'semua' || task.status === status;
+      const matchStatus = (status === 'semua' || task.status === status) && (course === null || task.course === course);
       const matchKeyword =
         keyword === '' ||
         [task.title, task.course, task.description].some((text) => text.toLowerCase().includes(keyword));
