@@ -5,13 +5,13 @@ Tugas Pertemuan 6 — mata kuliah *Pengembangan Aplikasi Web*.
 
 ## Fitur
 
-- Menampilkan daftar tugas kuliah, dikelompokkan: Terlambat, 7 hari ke depan, Nanti, Selesai
-- Kalender 7 hari ke depan yang menampilkan deadline per hari, plus progress tugas selesai
-- Menambahkan tugas baru (judul, mata kuliah, deadline, prioritas, catatan)
-- Mengedit dan menghapus tugas (dengan tombol **Urungkan**)
-- Status tugas **Belum Selesai / Selesai** (klik kotak centang)
-- Filter status, pencarian, dan urutan (deadline, prioritas, mata kuliah)
-- Warna penanda otomatis per mata kuliah
+- Menampilkan daftar tugas kuliah per tanggal deadline (Terlambat, Hari ini, Besok, dan seterusnya)
+- Kelompokkan daftar berdasarkan tanggal, prioritas, atau mata kuliah
+- Menambahkan tugas baru lewat kolom cepat "Tambah tugas baru" (judul, mata kuliah, deadline, prioritas, catatan)
+- Mengedit tugas lewat dialog, menghapus tugas dengan tombol **Urungkan**
+- Status tugas **Belum Selesai / Selesai** (klik lingkaran di kiri tugas; warnanya menandakan prioritas)
+- Menu samping: Semua tugas, Belum selesai, Selesai, dan filter per mata kuliah
+- Pencarian tugas dan progress jumlah tugas selesai
 - Mode terang/gelap, tampilan responsif (desktop & HP), data tersimpan di `localStorage` browser
 
 ## Menjalankan di komputer sendiri
@@ -34,6 +34,7 @@ npm run preview        # mencoba hasil build
 │   ├── main.ts           # logika tampilan & event (DOM)
 │   ├── taskService.ts    # logika CRUD tugas
 │   ├── storage.ts        # penyimpanan generik LocalStore<T>, groupBy, countBy
+│   ├── sections.ts       # menyusun tugas menjadi bagian (per tanggal/prioritas/mata kuliah)
 │   ├── format.ts         # format tanggal, warna mata kuliah, escape HTML
 │   ├── toast.ts          # notifikasi singkat + tombol urungkan
 │   ├── types.ts          # interface, type alias, union type

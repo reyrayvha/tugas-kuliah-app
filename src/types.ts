@@ -10,7 +10,7 @@ export type FilterStatus = 'semua' | TaskStatus;
 export type DeadlineTone = 'aman' | 'dekat' | 'terlambat' | 'selesai';
 export type SortBy = 'deadline' | 'prioritas' | 'matkul';
 export type Theme = 'light' | 'dark';
-export type TaskGroup = 'terlambat' | 'pekanIni' | 'nanti' | 'selesai';
+export type SectionTone = 'late' | 'today' | 'normal' | 'done';
 
 // Interface dengan primitive types (string, number, boolean)
 export interface Task {
@@ -58,20 +58,20 @@ export const PRIORITY_LABEL: Record<Priority, string> = {
   tinggi: 'Tinggi',
 };
 
+// Pilihan pengelompokan daftar tugas
 export const SORT_OPTIONS: Array<[SortBy, string]> = [
-  ['deadline', 'Deadline terdekat'],
-  ['prioritas', 'Prioritas tertinggi'],
-  ['matkul', 'Mata kuliah (A–Z)'],
+  ['deadline', 'Tanggal'],
+  ['prioritas', 'Prioritas'],
+  ['matkul', 'Mata kuliah'],
 ];
 
-/** Urutan kelompok di daftar tugas. */
-export const GROUP_ORDER: TaskGroup[] = ['terlambat', 'pekanIni', 'nanti', 'selesai'];
-
-export const GROUP_LABEL: Record<TaskGroup, string> = {
-  terlambat: 'Terlambat',
-  pekanIni: '7 hari ke depan',
-  nanti: 'Nanti',
-  selesai: 'Selesai',
-};
-
 export const PRIORITY_RANK: Record<Priority, number> = { tinggi: 3, sedang: 2, rendah: 1 };
+
+/** Satu bagian di daftar tugas, mis. "Hari ini" atau "Basis Data". */
+export interface TaskSection {
+  key: string;
+  title: string;
+  subtitle?: string;
+  tone: SectionTone;
+  tasks: Task[];
+}
