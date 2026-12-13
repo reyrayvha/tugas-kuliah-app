@@ -2,10 +2,12 @@ import './style.css';
 import { config } from './config';
 import { TaskService, getDeadlineInfo } from './taskService';
 import { PRIORITY_LABEL, PRIORITY_OPTIONS, STATUS_LABEL } from './types';
-import type { Priority, Task, TaskInput } from './types';
+import type { FilterStatus, Priority, Task, TaskInput } from './types';
 
 const service = new TaskService(config.storageKey);
 let editingId: string | null = null;
+let activeFilter: FilterStatus = 'semua';
+let searchQuery = '';
 
 // Helper generik untuk mengambil elemen DOM dengan tipe yang tepat
 function $<T extends HTMLElement>(selector: string): T {
@@ -27,6 +29,8 @@ const cancelBtn = $<HTMLButtonElement>('#cancel-btn');
 const list = $<HTMLUListElement>('#task-list');
 const emptyState = $<HTMLDivElement>('#empty-state');
 const courseList = $<HTMLDataListElement>('#course-list');
+const searchInput = $<HTMLInputElement>('#search');
+const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 
 function escapeHtml(value: string): string {
   return value
@@ -83,7 +87,7 @@ function taskTemplate(task: Task): string {
 }
 
 function getVisibleTasks(): Task[] {
-  return service.getAll();
+  return service.filter(activeFilter, searchQuery);
 }
 
 function renderStats(): void {
@@ -92,6 +96,19 @@ function renderStats(): void {
   $('#stat-belum').textContent = String(stats.belum);
   $('#stat-selesai').textContent = String(stats.selesai);
   $('#stat-terlambat').textContent = String(stats.terlambat);
+
+  const counts: Record<FilterStatus, number> = { semua: stats.total, belum: stats.belum, selesai: stats.selesai };
+  document.querySelectorAll<HTMLSpanElement>('[data-count]').forEach((el) => {
+    el.textContent = String(counts[el.dataset.count as FilterStatus]);
+  });
+}
+
+function renderEmptyState(): void {
+  const filtered = searchQuery.trim() !== '' || activeFilter !== 'semua';
+  $('#empty-title').textContent = filtered ? 'Tidak ada tugas yang cocok' : 'Belum ada tugas di sini';
+  $('#empty-text').textContent = filtered
+    ? 'Coba ubah kata kunci atau pilih filter lain.'
+    : 'Tambahkan tugas pertama lewat form di samping.';
 }
 
 function renderCourseSuggestions(): void {
@@ -103,6 +120,7 @@ function render(): void {
   const tasks = getVisibleTasks();
   list.innerHTML = tasks.map(taskTemplate).join('');
   emptyState.hidden = tasks.length > 0;
+  renderEmptyState();
   renderStats();
   renderCourseSuggestions();
 }
@@ -189,6 +207,23 @@ list.addEventListener('click', (event) => {
       break;
   }
   render();
+});
+
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  render();
+});
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    activeFilter = button.dataset.filter as FilterStatus;
+    filterButtons.forEach((b) => {
+      const active = b === button;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    render();
+  });
 });
 
 // Inisialisasi

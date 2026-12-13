@@ -17,7 +17,7 @@
           <span class="brand-mark" aria-hidden="true">✓</span>
           <div>
             <h1 id="app-name">TugasKu</h1>
-            <p class="tagline">Catat tugas kuliah, pantau deadline.</p>
+            <p class="tagline">Catat, cari, dan filter tugas kuliahmu.</p>
           </div>
         </div>
         <span class="version" id="app-version">v1.0.0</span>
@@ -70,11 +70,20 @@
         <section class="panel list-panel" aria-labelledby="list-title">
           <div class="list-head">
             <h2 id="list-title">Daftar Tugas</h2>
+            <label class="search">
+              <span class="sr-only">Cari tugas</span>
+              <input id="search" type="search" placeholder="Cari judul atau mata kuliah…" autocomplete="off" />
+            </label>
+          </div>
+          <div class="filters" role="group" aria-label="Filter status tugas">
+            <button type="button" class="chip is-active" data-filter="semua" aria-pressed="true">Semua <span data-count="semua">0</span></button>
+            <button type="button" class="chip" data-filter="belum" aria-pressed="false">Belum Selesai <span data-count="belum">0</span></button>
+            <button type="button" class="chip" data-filter="selesai" aria-pressed="false">Selesai <span data-count="selesai">0</span></button>
           </div>
           <ul class="task-list" id="task-list"></ul>
           <div class="empty" id="empty-state" hidden>
-            <p class="empty-title">Belum ada tugas di sini</p>
-            <p>Tambahkan tugas pertama lewat form di samping.</p>
+            <p class="empty-title" id="empty-title">Belum ada tugas di sini</p>
+            <p id="empty-text">Tambahkan tugas pertama lewat form di samping.</p>
           </div>
         </section>
       </div>
