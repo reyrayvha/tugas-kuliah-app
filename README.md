@@ -5,13 +5,14 @@ Tugas Pertemuan 6 — mata kuliah *Pengembangan Aplikasi Web*.
 
 ## Fitur
 
-- Menampilkan daftar tugas kuliah (diurutkan: belum selesai dulu, lalu deadline terdekat)
+- Menampilkan daftar tugas kuliah, dikelompokkan: Terlambat, 7 hari ke depan, Nanti, Selesai
+- Kalender 7 hari ke depan yang menampilkan deadline per hari, plus progress tugas selesai
 - Menambahkan tugas baru (judul, mata kuliah, deadline, prioritas, catatan)
-- Mengedit dan menghapus tugas
+- Mengedit dan menghapus tugas (dengan tombol **Urungkan**)
 - Status tugas **Belum Selesai / Selesai** (klik kotak centang)
-- Filter status dan pencarian
-- Ringkasan: total, belum selesai, selesai, terlambat
-- Tampilan responsif (desktop & HP), data tersimpan di `localStorage` browser
+- Filter status, pencarian, dan urutan (deadline, prioritas, mata kuliah)
+- Warna penanda otomatis per mata kuliah
+- Mode terang/gelap, tampilan responsif (desktop & HP), data tersimpan di `localStorage` browser
 
 ## Menjalankan di komputer sendiri
 
@@ -32,7 +33,9 @@ npm run preview        # mencoba hasil build
 ├── src/
 │   ├── main.ts           # logika tampilan & event (DOM)
 │   ├── taskService.ts    # logika CRUD tugas
-│   ├── storage.ts        # penyimpanan generik LocalStore<T>
+│   ├── storage.ts        # penyimpanan generik LocalStore<T>, groupBy, countBy
+│   ├── format.ts         # format tanggal, warna mata kuliah, escape HTML
+│   ├── toast.ts          # notifikasi singkat + tombol urungkan
 │   ├── types.ts          # interface, type alias, union type
 │   ├── config.ts         # membaca environment variables
 │   ├── vite-env.d.ts     # tipe untuk import.meta.env
@@ -68,7 +71,7 @@ TypeScript menambahkan tipe statis pada JavaScript sehingga kesalahan terdeteksi
 - **Array**: `Task[]`, `string[]`, `Array<[Priority, string]>`.
 - **Interface**: `Task`, `TaskStats`, `AppConfig`.
 - **Type alias & union type**: `type TaskStatus = 'belum' | 'selesai'`, `type Priority = 'rendah' | 'sedang' | 'tinggi'`.
-- **Generics**: `class LocalStore<T>`, `findById<T extends { id: string }>()`, `countBy<T, K>()`.
+- **Generics**: `class LocalStore<T>` (dipakai untuk `Task[]`, `SortBy`, dan `Theme`), `findById<T extends { id: string }>()`, `countBy<T, K>()`, `groupBy<T, K>()`.
 
 ### Vite
 Vite adalah build tool: saat development menyajikan file secara cepat dengan hot reload,
