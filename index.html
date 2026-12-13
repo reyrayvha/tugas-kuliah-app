@@ -3,10 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TugasKu</title>
+    <meta name="description" content="TugasKu - kelola daftar tugas kuliah dengan mudah." />
+    <title>TugasKu - Daftar Tugas Kuliah</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e5a'/><path d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="app"></div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <div>
+            <h1 id="app-name">TugasKu</h1>
+            <p class="tagline">Catat tugas kuliah, pantau deadline.</p>
+          </div>
+        </div>
+        <span class="version" id="app-version">v1.0.0</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats" aria-label="Ringkasan tugas">
+        <div class="stat"><span class="stat-value" id="stat-total">0</span><span class="stat-label">Total tugas</span></div>
+        <div class="stat"><span class="stat-value" id="stat-belum">0</span><span class="stat-label">Belum selesai</span></div>
+        <div class="stat"><span class="stat-value" id="stat-selesai">0</span><span class="stat-label">Selesai</span></div>
+        <div class="stat stat-alert"><span class="stat-value" id="stat-terlambat">0</span><span class="stat-label">Terlambat</span></div>
+      </section>
+
+      <div class="layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Tambah Tugas</h2>
+          <form id="task-form" novalidate>
+            <label class="field">
+              <span>Judul tugas <b aria-hidden="true">*</b></span>
+              <input id="title" name="title" type="text" maxlength="120" placeholder="mis. Laporan praktikum 3" required />
+            </label>
+            <label class="field">
+              <span>Mata kuliah <b aria-hidden="true">*</b></span>
+              <input id="course" name="course" type="text" maxlength="80" placeholder="mis. Pengembangan Aplikasi Web" list="course-list" required />
+              <datalist id="course-list"></datalist>
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Deadline <b aria-hidden="true">*</b></span>
+                <input id="deadline" name="deadline" type="date" required />
+              </label>
+              <label class="field">
+                <span>Prioritas</span>
+                <select id="priority" name="priority"></select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Catatan</span>
+              <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Detail atau link pengumpulan (opsional)"></textarea>
+            </label>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Tambah Tugas</button>
+              <button type="button" class="btn btn-ghost" id="cancel-btn" hidden>Batal</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="list-head">
+            <h2 id="list-title">Daftar Tugas</h2>
+          </div>
+          <ul class="task-list" id="task-list"></ul>
+          <div class="empty" id="empty-state" hidden>
+            <p class="empty-title">Belum ada tugas di sini</p>
+            <p>Tambahkan tugas pertama lewat form di samping.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Dibuat dengan TypeScript + Vite · Tugas Pertemuan 6 Pengembangan Aplikasi Web
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
