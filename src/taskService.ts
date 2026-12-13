@@ -1,5 +1,5 @@
 import { LocalStore, countBy, findById } from './storage';
-import type { DeadlineInfo, Task, TaskInput, TaskStats, TaskStatus } from './types';
+import type { DeadlineInfo, FilterStatus, Task, TaskInput, TaskStats, TaskStatus } from './types';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -90,6 +90,18 @@ export class TaskService {
 
   getAll(): Task[] {
     return [...this.tasks].sort(compareTasks);
+  }
+
+  /** Filter berdasarkan status dan kata kunci (judul, mata kuliah, catatan). */
+  filter(status: FilterStatus, query: string): Task[] {
+    const keyword = query.trim().toLowerCase();
+    return this.getAll().filter((task) => {
+      const matchStatus = status === 'semua' || task.status === status;
+      const matchKeyword =
+        keyword === '' ||
+        [task.title, task.course, task.description].some((text) => text.toLowerCase().includes(keyword));
+      return matchStatus && matchKeyword;
+    });
   }
 
   getById(id: string): Task | undefined {
