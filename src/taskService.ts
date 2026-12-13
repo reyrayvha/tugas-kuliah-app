@@ -137,6 +137,14 @@ export class TaskService {
     return this.tasks.length < before;
   }
 
+  /** Menghapus semua tugas berstatus selesai, mengembalikan jumlah yang dihapus. */
+  removeCompleted(): number {
+    const before = this.tasks.length;
+    this.tasks = this.tasks.filter((task) => task.status !== 'selesai');
+    this.persist();
+    return before - this.tasks.length;
+  }
+
   stats(): TaskStats {
     const byStatus = countBy(this.tasks, (task) => task.status);
     return {

@@ -30,6 +30,7 @@ const list = $<HTMLUListElement>('#task-list');
 const emptyState = $<HTMLDivElement>('#empty-state');
 const courseList = $<HTMLDataListElement>('#course-list');
 const searchInput = $<HTMLInputElement>('#search');
+const clearDoneBtn = $<HTMLButtonElement>('#clear-done');
 const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 
 function escapeHtml(value: string): string {
@@ -98,6 +99,7 @@ function renderStats(): void {
   $('#stat-terlambat').textContent = String(stats.terlambat);
 
   const counts: Record<FilterStatus, number> = { semua: stats.total, belum: stats.belum, selesai: stats.selesai };
+  clearDoneBtn.hidden = stats.selesai === 0;
   document.querySelectorAll<HTMLSpanElement>('[data-count]').forEach((el) => {
     el.textContent = String(counts[el.dataset.count as FilterStatus]);
   });
@@ -224,6 +226,14 @@ filterButtons.forEach((button) => {
     });
     render();
   });
+});
+
+clearDoneBtn.addEventListener('click', () => {
+  const { selesai } = service.stats();
+  if (selesai === 0 || !confirm(`Hapus ${selesai} tugas yang sudah selesai?`)) return;
+  if (editingId && service.getById(editingId)?.status === 'selesai') resetForm();
+  service.removeCompleted();
+  render();
 });
 
 // Inisialisasi

@@ -104,6 +104,11 @@ main.container { flex: 1; padding: 28px 0 48px; }
 .chip:hover { border-color: #cfc9bb; color: var(--ink); }
 .chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip.is-active span { background: rgba(255,255,255,.16); color: #fff; }
+.link-btn {
+  margin-left: auto; border: 0; background: none; padding: 6px 4px; font-size: 13px; font-weight: 600;
+  color: var(--danger); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn:hover { color: #8e2b1b; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
